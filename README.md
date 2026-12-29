@@ -1,70 +1,33 @@
-# Getting Started with Create React App
+# CUCEK Campus Connect — Pulincunnu, CUSAT
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A student-centric web application and installable PWA built for **Cochin University College of Engineering Kuttanad (CUCEK)**, Pulincunnu, Kerala.
 
-## Available Scripts
+## Project Structure
+- `backend/` — Modular Django 4.2 + Django REST Framework API (`accounts`, `hostels`, `marketplace`, `events`, `maps`, `recommendations`, `community`, `moderation`, `tests`)
+- `frontend/` — Dark green & black React 18 SPA + Progressive Web App (`src/api`, `src/context`, `src/components`, `src/pages`, `src/styles`, `public/sw.js`)
 
-In the project directory, you can run:
+## Key Features Implemented
+- **Authentication & Accounts**: Email/username login, **Google / Gmail sign-in** (`/api/auth/google/`), multi-role registration, CUSAT student verification, password recovery, 5-attempt login lockout, session revocation (`token_version`), data JSON export, and account deletion/anonymization.
+- **Hostel Hub**: Filter/sort Pulincunnu hostels, compare up to 3 side-by-side, submit reviews (with duplicate & self-review guards + single owner reply), send/answer enquiries, temporary room holds with configurable deposit, roommate finder, and maintenance tickets.
+- **Campus Deals**: Buy, rent, lend, and exchange student items; image uploads (<=5 MB, <=6 images); private enquiries without exposing contacts publicly; 60-day listing expiry & renewal; prohibited-items policy; approved CUCEK meetup spots.
+- **Campus Map & Local Discovery**: Interactive Leaflet OpenStreetMap (`9.46081, 76.438`, 5 km discovery radius) + CUCEK Campus Blueprint toggle, place reviews, active student offers, static Pulincunnu bus/SWTD ferry schedules (explicitly tagged non-live), canteen menu, and privacy-preserving partner analytics.
+- **Events, Notices & Clubs**: Event filtering & RSVP, digital notice board for circulars & academics, and CUCEK clubs directory.
+- **Community & AI**: Student forum, direct messaging with block/report, Lost & Found (contact hidden until claim accepted), shared rides (no fares handled), unified search, saved items & searches, explainable AI/ML recommendations with opt-out & sentiment themes, admin moderation & audit logs, and grounded AI Campus Assistant.
 
-### `npm start`
+## Quick Start
+### Backend
+```bash
+cd backend
+python manage.py migrate
+python manage.py populate_sample_data
+python manage.py test tests -v 2
+python manage.py runserver 8000
+```
+*(Uses SQLite by default for local development; set `USE_POSTGRES=True` with `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT` in `.env` for PostgreSQL.)*
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### Frontend
+```bash
+cd frontend
+npm install
+npm start
+```
